@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Table — which LLM is which</title>
+<meta name="description" content="A one-page cheat sheet mapping LLM model names (Claude, GPT, Gemini, Grok, and the major open-weight models) to tiers: cheap, mid, strong, frontier.">
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d1d1b; --muted: #6b6a65; --line: #e4e1d9; --card: #fff;
+    --t1: #e8f3ec; --t2: #e9f0fa; --t3: #f6efe1; --t4: #f7e7e7;
+    --open: #2f7d4f; --accent: #3a5bd9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --fg: #ecebe6; --muted: #9a988f; --line: #2c2b28; --card: #1c1c1a;
+      --t1: #1b2a20; --t2: #1b2230; --t3: #2c2618; --t4: #2e1d1d;
+      --open: #6fcf97; --accent: #8aa2ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.45 ui-sans-serif, -apple-system, "Segoe UI", Inter, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 18px; margin: 40px 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 860px; }
+  th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; background: var(--card); }
+  thead th small { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.prov { font-weight: 600; white-space: nowrap; }
+  td.prov small { display: block; font-weight: 400; color: var(--muted); }
+  td.t1 { background: var(--t1); } td.t2 { background: var(--t2); }
+  td.t3 { background: var(--t3); } td.t4 { background: var(--t4); }
+  .m { display: block; font-weight: 600; }
+  .m + .m { margin-top: 6px; }
+  .p { display: block; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); font-weight: 400; }
+  .n { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+  .ow { color: var(--open); font-size: 11px; font-weight: 600; border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
+  .na { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .card p, .card ul { margin: 0; color: var(--fg); }
+  .card ul { padding-left: 18px; }
+  .card li { margin: 3px 0; }
+  .muted { color: var(--muted); }
+  footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
+  a { color: var(--accent); }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Model Table</h1>
+  <p class="sub">Which LLM name means what, by tier. Prices are USD per 1M input / output tokens (standard API, short context). Updated December 2, 2026.</p>
+
+  <div class="wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Provider</th>
+        <th>Cheap &amp; fast<small>high volume, routing, simple tasks</small></th>
+        <th>Mid<small>everyday workhorse</small></th>
+        <th>Strong<small>hard coding, agents, analysis</small></th>
+        <th>Frontier<small>the big one, priciest</small></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="prov">Anthropic<small>Claude</small></td>
+        <td class="t1"><span class="m">Haiku 5.5</span><span class="p">$0.10 / $0.50</span><span class="n">Cheap and okay. Classification, routing, sub-agents.</span></td>
+        <td class="t2"><span class="m">Sonnet 5.5</span><span class="p">$2 / $10</span><span class="n">Default for most work.</span></td>
+        <td class="t3"><span class="m">Opus 5.5</span><span class="p">$4 / $20</span><span class="n">Leads most coding benchmarks.</span></td>
+        <td class="t4"><span class="m">Fable 5.2</span><span class="p">$8 / $40</span><span class="n">Hardest reasoning, long-horizon agents. (Mythos 5.2 = same model, gated access.)</span></td>
+      </tr>
+      <tr>
+        <td class="prov">OpenAI<small>GPT-6.x</small></td>
+        <td class="t1"><span class="m">GPT-6 Luna</span><span class="p">$0.10 / $0.50</span><span class="n">Cheap and good. Best value in the small tier.</span></td>
+        <td class="t2"><span class="m">GPT-6.1 Terra</span><span class="p">$1 / $5</span><span class="n">Fast; vision, computer use, writing.</span></td>
+        <td class="t3"><span class="m">GPT-6.2 Sol</span><span class="p">$2 / $10</span><span class="n">The default "GPT".</span></td>
+        <td class="t4"><span class="m">GPT-6.2 Astra</span><span class="p">$8 / $40</span><span class="n">Most capable OpenAI model.</span></td>
+      </tr>
+      <tr>
+        <td class="prov">Google<small>Gemini 4</small></td>
+        <td class="t1"><span class="m">Gemini 4 Hydrogen</span><span class="p">$1.50 / $7.50</span><span class="n">Google's "fast" model, but priced like a mid tier. Cheaper still: Gemini 3.x Flash / Flash-Lite.</span></td>
+        <td class="t2"><span class="m">Gemini 4 Neon</span><span class="p">$3 / $15</span><span class="n">Newest (Nov 18). Balanced; Google claims it beats Carbon on many tasks.</span></td>
+        <td class="t3"><span class="m">Gemini 4 Argon</span><span class="p">$4 / $20</span><span class="n">First Gemini 4 (Oct 13). Efficient reasoning; superseded by Carbon.</span></td>
+        <td class="t4"><span class="m">Gemini 4 Carbon</span><span class="p">$4 / $20</span><span class="n">Deepest reasoning, slowest. "Next iteration of Argon."</span></td>
+      </tr>
+      <tr>
+        <td class="prov">xAI<small>Grok</small></td>
+        <td class="t1"><span class="m">Grok 4.3 / 4.20</span><span class="p">$1.25 / $2.50</span><span class="n">Older, cheaper Grok models.</span></td>
+        <td class="t2 na">—</td>
+        <td class="t3"><span class="m">Grok 4.7</span><span class="p">$2 / $6</span><span class="n">Current flagship. 500K context.</span></td>
+        <td class="t4 na">—</td>
+      </tr>
+      <tr>
+        <td class="prov">Meta<small>Muse</small></td>
+        <td class="t1"><span class="m">Muse Ember</span><span class="p">$0.10 / $0.50</span></td>
+        <td class="t2"><span class="m">Muse Spark 1.3</span><span class="p">$1.25 / $4.25</span><span class="n">Spark Open: same tier, open weights.</span></td>
+        <td class="t3 na">—</td>
+        <td class="t4"><span class="m">Muse Wonder</span><span class="p">$4 / $20</span><span class="n">Meta's top model.</span></td>
+      </tr>
+      <tr>
+        <td class="prov">DeepSeek<small>open weights</small></td>
+        <td class="t1"><span class="m">V4.1 Flash <span class="ow">OPEN</span></span><span class="p">~$0.05 / $0.48</span><span class="n">Absurdly cheap for its quality; permissive license.</span></td>
+        <td class="t2"><span class="m">V4 Pro <span class="ow">OPEN</span></span><span class="p">~$0.28 / $4.30</span></td>
+        <td class="t3 na">—</td>
+        <td class="t4 na">—</td>
+      </tr>
+      <tr>
+        <td class="prov">Moonshot<small>Kimi, open weights</small></td>
+        <td class="t1 na">—</td>
+        <td class="t2 na">—</td>
+        <td class="t3"><span class="m">Kimi K3.1 Pro <span class="ow">OPEN</span></span><span class="p">~$0.25 / $8.80</span><span class="n">Top open-weight model overall.</span></td>
+        <td class="t4 na">—</td>
+      </tr>
+      <tr>
+        <td class="prov">Z.ai<small>GLM, open weights</small></td>
+        <td class="t1"><span class="m">GLM-5.3 Flash <span class="ow">OPEN</span></span><span class="p">$0.15 / $0.50</span></td>
+        <td class="t2"><span class="m">GLM-5.3 <span class="ow">OPEN</span></span><span class="p">~$0.07 / $1.40</span><span class="n">Go-to open model for agentic coding.</span></td>
+        <td class="t3"><span class="m">GLM-5.4</span><span class="p">$1.40 / $4.40</span><span class="n">Released Dec 2.</span></td>
+        <td class="t4 na">—</td>
+      </tr>
+      <tr>
+        <td class="prov">Alibaba<small>Qwen</small></td>
+        <td class="t1"><span class="m">Qwen3.8 Flash</span><span class="p">$0.15 / $0.47</span><span class="n">Qwen3.8-27B <span class="ow">OPEN</span> fits on one GPU.</span></td>
+        <td class="t2"><span class="m">Qwen3.8 Max</span><span class="p">$2 / $6</span></td>
+        <td class="t3"><span class="m">Qwen3.8 Max Prime</span><span class="p">$4 / $12</span></td>
+        <td class="t4 na">—</td>
+      </tr>
+      <tr>
+        <td class="prov">Mistral<small>open weights</small></td>
+        <td class="t1"><span class="m">Mistral Small 4 <span class="ow">OPEN</span></span><span class="p">$0.15 / $0.60</span></td>
+        <td class="t2"><span class="m">Mistral Large 4 <span class="ow">OPEN</span></span><span class="p">$0.70 / $2.10</span><span class="n">Behind the Chinese open models; EU option.</span></td>
+        <td class="t3 na">—</td>
+        <td class="t4 na">—</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted" style="font-size:13px"><span class="ow" style="margin:0">OPEN</span> = downloadable weights. "~" = typical OpenRouter host price; open models vary by host.</p>
+
+  <h2>Quick picks</h2>
+  <div class="grid">
+    <div class="card"><h3>Cheap &amp; good</h3><p>GPT-6 Luna, DeepSeek V4.1 Flash</p></div>
+    <div class="card"><h3>Cheap &amp; okay</h3><p>Claude Haiku 5.5, Muse Ember, GLM-5.3 Flash, Qwen3.8 Flash</p></div>
+    <div class="card"><h3>Everyday default</h3><p>Claude Sonnet 5.5, GPT-6.2 Sol, Gemini 4 Neon</p></div>
+    <div class="card"><h3>Hard coding / agents</h3><p>Claude Opus 5.5, Gemini 4 Carbon, GPT-6.2 Sol</p></div>
+    <div class="card"><h3>Biggest brain</h3><p>Claude Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon</p></div>
+    <div class="card"><h3>Best open weights</h3><p>Kimi K3.1 Pro, GLM-5.3, DeepSeek V4.1 Flash, Qwen3.8</p></div>
+  </div>
+
+  <h2>Decoder ring</h2>
+  <div class="grid">
+    <div class="card"><h3>Google: chemical elements</h3>
+      <ul>
+        <li><b>Hydrogen</b>: lightest element, fastest model.</li>
+        <li><b>Neon</b>: balanced middle. Newest; has replaced Argon in the Gemini app.</li>
+        <li><b>Argon</b>: efficient frontier reasoning. First Gemini 4 release.</li>
+        <li><b>Carbon</b>: the heavy thinker. Argon's successor at the same price.</li>
+      </ul>
+      <p class="muted" style="margin-top:6px">The names are not ordered by atomic number. Hydrogen is small, Neon is mid, Argon and Carbon are both top tier.</p>
+    </div>
+    <div class="card"><h3>OpenAI: celestial bodies</h3>
+      <ul>
+        <li><b>Luna</b> (moon): small.</li>
+        <li><b>Terra</b> (earth): mid.</li>
+        <li><b>Sol</b> (sun): large; the default.</li>
+        <li><b>Astra</b> (stars): largest.</li>
+      </ul>
+      <p class="muted" style="margin-top:6px">Each tier has its own version number (6, 6.1, 6.2).</p>
+    </div>
+    <div class="card"><h3>Anthropic: poems to stories</h3>
+      <ul>
+        <li><b>Haiku</b>: short poem, small model.</li>
+        <li><b>Sonnet</b>: medium.</li>
+        <li><b>Opus</b>: large work.</li>
+        <li><b>Fable</b>: largest.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Open-weight suffixes</h3>
+      <ul>
+        <li><b>Flash</b>: small, fast, cheap (DeepSeek, GLM, Qwen).</li>
+        <li><b>Pro / Max / Prime</b>: larger tiers.</li>
+        <li><b>27B, A95B</b>: total / active parameters.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    Tiers are judgment calls; prices from the OpenRouter catalog and vendor pages as of 2026-12-02 and change often.
+    Long-context (&gt;200–272K token) prompts cost more on most providers. Source: <a href="https://github.com/kmad/model-table">github.com/kmad/model-table</a>.
+  </footer>
+</main>
+</body>
+</html>
