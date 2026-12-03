@@ -298,10 +298,11 @@
     ],
     [
      {
-      "name": "Qwen3.8 Max Prime",
-      "id": "qwen/qwen3.8-max-prime",
-      "in": 4.0,
-      "out": 12.0
+      "name": "Qwen4 Max",
+      "id": "qwen/qwen4-max",
+      "note": "Newest Qwen flagship (Nov 16); 1M context.",
+      "in": 1.425,
+      "out": 4.275
      }
     ],
     []
