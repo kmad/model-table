@@ -17,8 +17,8 @@ const today = () => new Date().toISOString().slice(0, 10);
 const longDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 const models = (data) => data.rows.flatMap((r) => r.cells.flat());
 
-async function repo(path) {
-  const res = await fetch(REPO + path, { cf: { cacheTtlByStatus: { "200-299": 300, "300-599": 0 } } });
+async function repo(path, ttl = 300) {
+  const res = await fetch(REPO + path, { cf: { cacheTtlByStatus: { "200-299": ttl, "300-599": 0 } } });
   return res.ok ? res : null;
 }
 
@@ -28,8 +28,8 @@ async function sha(text) {
 }
 
 // KV copy wins unless repo data.json was edited since that copy was derived from it.
-async function loadData(env) {
-  const [res, kv] = await Promise.all([repo("/data.json"), env.KV.get("data", "json")]);
+async function loadData(env, ttl) {
+  const [res, kv] = await Promise.all([repo("/data.json", ttl), env.KV.get("data", "json")]);
   if (!res) return kv;
   const text = await res.text();
   const seed = await sha(text);
@@ -166,7 +166,7 @@ function applyChanges(data, plan, cat) {
 }
 
 async function refresh(env, { force = false, dry = false } = {}) {
-  const [{ data: base, seed }, cat] = await Promise.all([loadData(env), fetchCatalog()]);
+  const [{ data: base, seed }, cat] = await Promise.all([loadData(env, 0), fetchCatalog()]);
   const data = structuredClone(base);
   const since = new Date(Date.parse(data.checked) - 86400e3).toISOString().slice(0, 10);
 
