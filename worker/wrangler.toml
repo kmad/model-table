@@ -3,3 +3,14 @@ main = "index.js"
 compatibility_date = "2026-12-01"
 workers_dev = false
 routes = [{ pattern = "models.kmad.ai", custom_domain = true }]
+
+[ai]
+binding = "AI"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "e62368bad6424f29bfef7fda765dc5a2"
+
+# Weekly refresh: Mondays 14:00 UTC
+[triggers]
+crons = ["0 14 * * 1"]
